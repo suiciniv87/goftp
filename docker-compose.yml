@@ -1,0 +1,18 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  ftp-server:
+    build: .
+    container_name: ftp-server
+    ports:
+      - "21:21"
+      - "21000-21010:21000-21010"
+    volumes:
+      - ./ftp_data:/ftp_data
+      - ./logs:/logs
+    environment:
+      - FTP_USER=admin
+      - FTP_PASS=admin
+      - FTP_HOME=/ftp_root
+    restart: unless-stopped
